@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bestie Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+  font-family: "Comic Sans MS", cursive;
+}
+
+.card {
+  text-align: center;
+}
+
+h1 {
+  color: #d63384;
+  margin-bottom: 15px;
+}
+
+video, img {
+  width: 220px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 10px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#next { background: #C8A2C8; color: white; }
+#yah, #yes { background: #28a745; color: white; }
+#nah, #no { background: #dc3545; color: white; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- SCREEN 1 -->
+  <div id="screen1">
+    <h1>Happy Valentine Bbygirl 🥰💖</h1>
+    <video autoplay loop muted playsinline>
+      <source src="hug.mp4" type="video/mp4">
+    </video><br>
+    <button id="next">Next</button>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div id="screen2" style="display:none;">
+    <h1>Do you love me 🥺</h1>
+
+    <img id="loveImg" src="love me.jpeg">
+
+    <video id="loveVideo" autoplay loop muted playsinline style="display:none;">
+      <source src="heart.mp4" type="video/mp4">
+    </video><br>
+
+    <button id="yah">Yah</button>
+    <button id="nah">Nah</button>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div id="screen3" style="display:none;">
+    <h1 id="finalText">Will you be my bestie Valentine? 💕</h1>
+
+    <video id="finalVideo" autoplay loop muted playsinline>
+      <source id="finalSource" src="please.mp4" type="video/mp4">
+    </video><br>
+
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+</div>
+
+<script>
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+const screen3 = document.getElementById("screen3");
+
+const loveImg = document.getElementById("loveImg");
+const loveVideo = document.getElementById("loveVideo");
+
+document.getElementById("next").onclick = () => {
+  screen1.style.display = "none";
+  screen2.style.display = "block";
+};
+
+document.getElementById("yah").onclick = () => {
+  screen2.style.display = "none";
+  screen3.style.display = "block";
+};
+
+document.getElementById("nah").onclick = () => {
+  loveImg.style.display = "none";
+  loveVideo.style.display = "block";
+};
+
+document.getElementById("yes").onclick = () => {
+  const text = document.getElementById("finalText");
+  const video = document.getElementById("finalVideo");
+  const source = document.getElementById("finalSource");
+
+  text.innerText = "Knew it 😎💖 Bestie forever!";
+  source.src = "heart1.mp4";
+  video.load();
+
+  document.getElementById("yes").style.display = "none";
+  document.getElementById("no").style.display = "none";
+};
+
+document.getElementById("no").onmouseover = () => {
+  const btn = document.getElementById("no");
+  btn.style.transform =
+    `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+};
+</script>
+
+</body>
+</html>
